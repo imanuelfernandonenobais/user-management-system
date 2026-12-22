@@ -1,0 +1,7 @@
+{
+  "name": "user-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {"node": ">=20"},
+  "scripts": {"start": "node backend/server.js", "test": "node --test test/app.test.js"}
+}

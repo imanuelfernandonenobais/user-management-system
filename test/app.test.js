@@ -1,0 +1,32 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const {spawn}=require('node:child_process');
+const fs=require('node:fs');
+const os=require('node:os');
+const path=require('node:path');
+test('HTTP front-end, registration, login, session, dashboard and logout',async t=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'ums-'));
+  const child=spawn(process.execPath,['backend/server.js'],{env:{...process.env,PORT:'0',HOST:'127.0.0.1',DATA_FILE:path.join(dir,'users.json')}});
+  t.after(()=>{child.kill();fs.rmSync(dir,{recursive:true,force:true});});
+  const base=await new Promise((resolve,reject)=>{
+    child.stdout.on('data',d=>{const m=d.toString().match(/http:\/\/127\.0\.0\.1:\d+/);if(m)resolve(m[0]);});
+    child.on('error',reject);child.on('exit',code=>reject(new Error('Server stopped '+code)));
+  });
+  const call=(url,method='GET',data,cookie)=>fetch(base+url,{method,headers:{...(data?{'Content-Type':'application/json'}:{}),...(cookie?{cookie}:{})},...(data?{body:JSON.stringify(data)}:{})});
+  const home=await call('/');assert.equal(home.status,200);assert.match(await home.text(),/User Management System/);
+  assert.equal((await call('/styles.css')).status,200);
+  assert.equal((await call('/app.js')).status,200);
+  assert.equal((await call('/api/dashboard')).status,401);
+  const account={name:'Test User',email:'student@example.com',password:'ExamplePassword123'};
+  assert.equal((await call('/api/register','POST',account)).status,201);
+  assert.equal((await call('/api/register','POST',account)).status,409);
+  assert.equal((await call('/api/login','POST',{email:account.email,password:'wrong'})).status,401);
+  const login=await call('/api/login','POST',{email:account.email,password:account.password});
+  assert.equal(login.status,200);const cookie=login.headers.get('set-cookie').split(';')[0];
+  assert.equal((await call('/api/me','GET',undefined,cookie)).status,200);
+  const dash=await (await call('/api/dashboard','GET',undefined,cookie)).json();
+  assert.equal(dash.total,1);assert.equal(dash.active,1);assert.equal(dash.users[0].name,'Test User');assert.ok(!('hash' in dash.users[0]));
+  assert.ok(!fs.readFileSync(path.join(dir,'users.json'),'utf8').includes(account.password));
+  assert.equal((await call('/api/logout','POST',{},cookie)).status,200);
+  assert.equal((await call('/api/me','GET',undefined,cookie)).status,401);
+});
