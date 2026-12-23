@@ -1,0 +1,63 @@
+@'
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profil Anggota | User Management</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#1e293b}
+nav{background:#2563eb;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
+nav a{color:white;text-decoration:none}
+main{max-width:1000px;margin:60px auto;padding:20px;text-align:center}
+h1{font-size:36px;margin-bottom:10px}
+.subtitle{color:#64748b;margin-bottom:40px}
+.members{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.member{background:white;padding:30px 15px;border-radius:16px;box-shadow:0 4px 20px #0000000d}
+.avatar{width:85px;height:85px;border-radius:50%;background:#dbeafe;color:#2563eb;display:grid;place-items:center;font-size:26px;font-weight:bold;margin:0 auto 20px}
+h2{font-size:18px}
+p{line-height:1.5}
+footer{padding:30px;text-align:center;color:#64748b}
+</style>
+</head>
+<body>
+<nav>
+<strong>User Management System</strong>
+<a href="./index.html">Kembali ke Login</a>
+</nav>
+<main>
+<h1>Profil Anggota Kelompok</h1>
+<p class="subtitle">Tugas 12 - Cloud Computing</p>
+<div class="members">
+
+<article class="member">
+<div class="avatar">DN</div>
+<h2>Daffa Naufal Rachmat</h2>
+<p>NIM: 103042310019</p>
+</article>
+
+<article class="member">
+<div class="avatar">WP</div>
+<h2>Wahyu Pratama</h2>
+<p>NIM: 103042310030</p>
+</article>
+
+<article class="member">
+<div class="avatar">IF</div>
+<h2>Imanuel Fernando Nenobais</h2>
+<p>NIM: 103042310113</p>
+</article>
+
+<article class="member">
+<div class="avatar">AR</div>
+<h2>Abdurrohman Robbany</h2>
+<p>NIM: 1304211004</p>
+</article>
+
+</div>
+</main>
+<footer>User Management System | 2026</footer>
+</body>
+</html>
+'@ | Set-Content -Encoding UTF8 profile.html
