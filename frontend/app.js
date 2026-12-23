@@ -1,8 +1,11 @@
+const config = {
+    apiBase: new URL('/api', window.location.origin).href
+};
 const app = document.getElementById('app');
 let currentUser = null;
 const brand = '<div class="brand"><span class="brandmark" aria-hidden="true">U</span><span>User Management</span></div>';
 async function api(path, method='GET', data) {
-  const response = await fetch('/api'+path,{method,credentials:'same-origin',...(data?{headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})});
+  const response = await fetch(config.apiBase+path,{method,credentials:'same-origin',...(data?{headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})});
   const result=await response.json();
   if(!response.ok) throw Object.assign(new Error(result.message||'Request failed.'),{status:response.status});
   return result;
